@@ -38,6 +38,7 @@ public class AuditRecordWriter {
     ServerOrigin origin = ServerOrigin.from(payload.requiredString("origin"));
     try {
       switch (origin) {
+        case TRUST_SERVICE -> writeServiceAudit(payload, "trust-service");
         case CLIENT_APPLICATION -> writeServiceAudit(payload, "client-application");
         case ONBOARDING_AND_IDENTITY_SERVICE ->
             writeServiceAudit(payload, "onboarding-and-identity-service");

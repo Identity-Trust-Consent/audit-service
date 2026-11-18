@@ -35,7 +35,7 @@ public class IntegrationAuditController {
     writer.write(payload);return ResponseEntity.accepted().body(Map.of("status","stored","eventId",event.eventId()));
   }
   @PostMapping("/platform") public ResponseEntity<?> platform(@RequestBody Map<String,Object> event) {
-    if(!Set.of("onboarding-and-identity-service","consent-management-service").contains(event.get("origin")))
+    if(!Set.of("onboarding-and-identity-service","consent-management-service","trust-service").contains(event.get("origin")))
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Unsupported platform event origin");
     writer.write(event);return ResponseEntity.accepted().body(Map.of("status","stored"));
   }

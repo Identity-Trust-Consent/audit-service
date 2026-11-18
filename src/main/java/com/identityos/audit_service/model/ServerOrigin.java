@@ -3,6 +3,7 @@ package com.identityos.audit_service.model;
 import java.util.Arrays;
 
 public enum ServerOrigin {
+  TRUST_SERVICE("trust-service"),
   CLIENT_APPLICATION("client-application"),
   ONBOARDING_AND_IDENTITY_SERVICE("onboarding-and-identity-service"),
   CMS_SERVICE("cms-service"),
